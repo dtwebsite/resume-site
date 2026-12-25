@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // A4 履歷文件：#/resume 預覽、PDF 產生（scripts/build-pdf.mjs）與列印共用。
+// 網頁字型（思源黑體）在 ResumeScene 載入，見該檔說明。
 import Hero from '@/sprites/Hero.vue'
 import { badges, profile } from '@/data/profile'
 import { career, education } from '@/data/career'

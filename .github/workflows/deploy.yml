@@ -31,15 +31,15 @@ jobs:
         run: npm run build
         env:
           VITE_BASE: /resume-site/
-      - name: 安裝 PDF 用的瀏覽器與中文字型
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-cjk
-          npx playwright install --with-deps chromium
+      # 中文字型由網頁字型 @fontsource/noto-sans-tc 提供，不裝系統 CJK 字型（會讓 PDF 文字擷取成康熙部首）
+      - name: 安裝 PDF 用的瀏覽器
+        run: npx playwright install --with-deps chromium
       - name: 產生 PDF 履歷
         run: npm run build:pdf
         env:
           VITE_BASE: /resume-site/
+      - name: 檢查 PDF（兩頁、文字可正確擷取）
+        run: npx vitest run tests/unit/pdf.test.ts
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
