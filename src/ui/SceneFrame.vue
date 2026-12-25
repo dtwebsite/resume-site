@@ -24,18 +24,21 @@ onBeforeUnmount(() => window.removeEventListener('resize', fit))
     <slot :isMobile="true" />
   </div>
   <div v-else class="fixed inset-0 overflow-hidden grid place-items-center bg-black">
-    <div
-      data-testid="stage"
-      class="relative overflow-hidden shrink-0"
-      :style="{
-        width: W + 'px',
-        height: H + 'px',
-        transform: 'scale(' + scale + ')',
-        transformOrigin: 'center center',
-        background: bg ?? '#8CD068',
-      }"
-    >
-      <slot :isMobile="false" />
+    <!-- 外框用縮放後的尺寸佔位：視窗比 1280×800 小時，grid 置中才算得對（直接放 1280 寬的元素會被推到一側） -->
+    <div class="relative overflow-hidden" :style="{ width: W * scale + 'px', height: H * scale + 'px' }">
+      <div
+        data-testid="stage"
+        class="absolute left-0 top-0 overflow-hidden"
+        :style="{
+          width: W + 'px',
+          height: H + 'px',
+          transform: 'scale(' + scale + ')',
+          transformOrigin: 'top left',
+          background: bg ?? '#8CD068',
+        }"
+      >
+        <slot :isMobile="false" />
+      </div>
     </div>
   </div>
 </template>

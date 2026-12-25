@@ -37,6 +37,28 @@ test('各路由無橫向溢出', async ({ page }) => {
   }
 })
 
+// 桌機視窗小於 1280×800（常見 1366×768 筆電、窄視窗）時，舞台要縮放後完整置中在畫面內
+for (const vp of [
+  { width: 1366, height: 768 },
+  { width: 1024, height: 900 },
+]) {
+  test(`${vp.width}×${vp.height} 舞台完整在畫面內且置中`, async ({ page, isMobile }) => {
+    test.skip(!!isMobile, '桌機舞台限定')
+    await page.setViewportSize(vp)
+    await page.goto('/#/')
+    const box = await page.getByTestId('stage').boundingBox()
+    expect(box).not.toBeNull()
+    const b = box!
+    expect(b.x).toBeGreaterThanOrEqual(-0.5)
+    expect(b.y).toBeGreaterThanOrEqual(-0.5)
+    expect(b.x + b.width).toBeLessThanOrEqual(vp.width + 0.5)
+    expect(b.y + b.height).toBeLessThanOrEqual(vp.height + 0.5)
+    // 左右（或上下）留白相等
+    expect(Math.abs(b.x - (vp.width - b.x - b.width))).toBeLessThanOrEqual(1)
+    expect(Math.abs(b.y - (vp.height - b.y - b.height))).toBeLessThanOrEqual(1)
+  })
+}
+
 test.describe('reducedMotion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
