@@ -1,5 +1,5 @@
 export const studioStats: { label: string; value: string; source: string }[] = [
-  { label: '派工完成工作單（不到半年）', value: '1,121 張', source: 'ai-studio 資料庫，截至 2026-12-21' },
+  { label: '派工完成工作單（實際運作 72 天）', value: '1,121 張', source: 'ai-studio 資料庫，截至 2026-12-21' },
   { label: '涵蓋專案', value: '19 個', source: 'ai-studio 資料庫，截至 2026-12-21' },
   { label: '第二大腦經驗記憶', value: '743 條', source: 'ai-studio 資料庫，截至 2026-12-21' },
 ]

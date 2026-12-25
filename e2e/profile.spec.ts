@@ -99,14 +99,15 @@ test('#/resume 預覽：AI Studio 重點與兩頁 A4', async ({ page }) => {
   await expect(ai).toContainText('64 名 AI 員工')
   await expect(ai).toContainText('24 小時')
   await expect(ai).toContainText('全年無休')
-  await expect(ai).toContainText('不到半年')
+  await expect(ai).toContainText('實際運作 72 天')
   await expect(ai).not.toContainText('2026/7/13 起')
   await expect(ai).not.toContainText('實例')
   await expect(page.getByTestId('print-resume').locator('section.page')).toHaveCount(2)
-  // 過去作品：六件，用產業代稱，不附網址
+  // 過去作品：七件，用產業代稱，不附網址
   const past = page.getByTestId('resume-past-works')
-  await expect(past.locator('li')).toHaveCount(6)
+  await expect(past.locator('li')).toHaveCount(7)
   await expect(past).toContainText('專利商標事務所官網')
+  await expect(past).toContainText('地方政府機關內部網站')
   await expect(past).not.toContainText('http')
   await expect(page.getByTestId('resume-download')).toHaveAttribute('download', 'Dennis-履歷.pdf')
 })
