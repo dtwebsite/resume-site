@@ -11,6 +11,8 @@ test('顯示 DENNIS 與 Lv.年齡', async ({ page }) => {
 test('按 ↓ 再 Enter 前往 #/profile', async ({ page, isMobile }) => {
   test.skip(!!isMobile, '鍵盤操作桌機限定')
   await page.goto('/#/')
+  // 等選單渲染並取得焦點後再送鍵，避免掛載前的按鍵被吃掉而游標仍在第一項
+  await expect(page.getByTestId('menu')).toBeFocused()
   await page.keyboard.press('ArrowDown')
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#\/profile$/)
