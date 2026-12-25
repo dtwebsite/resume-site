@@ -81,11 +81,53 @@ test('列印版也有工作經歷與學歷', async ({ page }) => {
   }
 })
 
-test('列印樣式只顯示 PrintResume', async ({ page }) => {
+test('「下載 PDF 履歷」直接下載 PDF 檔', async ({ page, request }) => {
+  await page.goto('/#/profile')
+  const link = page.getByTestId('profile-pdf')
+  await expect(link).toHaveAttribute('download', 'Dennis-履歷.pdf')
+  const href = (await link.getAttribute('href'))!
+  const res = await request.get(href)
+  expect(res.status()).toBe(200)
+  const body = await res.body()
+  expect(body.subarray(0, 5).toString()).toBe('%PDF-')
+  expect(body.length).toBeGreaterThan(20_000)
+})
+
+test('#/resume 預覽：AI Studio 重點與兩頁 A4', async ({ page }) => {
+  await page.goto('/#/resume')
+  const ai = page.getByTestId('resume-ai')
+  await expect(ai).toContainText('64 名 AI 員工')
+  await expect(ai).toContainText('24 小時')
+  await expect(ai).toContainText('全年無休')
+  await expect(page.getByTestId('print-resume').locator('section.page')).toHaveCount(2)
+  await expect(page.getByTestId('resume-download')).toHaveAttribute('download', 'Dennis-履歷.pdf')
+})
+
+test('列印時每一頁內容都在 A4 高度內（不會被擠成第 3 頁）', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, '以桌機寬度量測原尺寸')
+  await page.goto('/#/resume')
+  await page.emulateMedia({ media: 'print' })
+  await page.evaluate(() => document.fonts.ready)
+  const heights = await page
+    .getByTestId('print-resume')
+    .locator('section.page')
+    .evaluateAll((els) =>
+      els.map((el) => {
+        // 拿掉 min-height 才量得到內容本身的高度
+        ;(el as HTMLElement).style.minHeight = '0'
+        return el.scrollHeight
+      }),
+    )
+  // 297mm ≈ 1122.5px（96dpi）；留 30px 給部署環境字型的差異
+  for (const h of heights) expect(h).toBeLessThanOrEqual(1092)
+})
+
+test('列印樣式只顯示 A4 履歷', async ({ page }) => {
   // 合併閘門多 worker 並行時字型載入很慢，不等 load 事件、放寬逾時
   test.setTimeout(90_000)
   await page.goto('/#/profile', { waitUntil: 'domcontentloaded' })
   await page.emulateMedia({ media: 'print' })
   await expect(page.getByTestId('print-resume').getByRole('heading', { name: '技能' })).toBeVisible()
+  await expect(page.getByTestId('print-resume').getByTestId('resume-ai')).toBeVisible()
   await expect(page.getByTestId('badge-box')).toBeHidden()
 })

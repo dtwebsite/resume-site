@@ -14,6 +14,9 @@ fi
 echo "== verify: 型別檢查與 build =="
 npm run --silent build
 
+echo "== verify: 產生 PDF 履歷 =="
+npm run --silent build:pdf
+
 echo "== verify: 單元測試 =="
 npx vitest run
 

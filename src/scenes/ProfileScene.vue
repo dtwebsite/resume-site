@@ -3,7 +3,8 @@ import { computed } from 'vue'
 import SceneFrame from '@/ui/SceneFrame.vue'
 import TopNav from '@/ui/TopNav.vue'
 import PixelWindow from '@/ui/PixelWindow.vue'
-import PrintResume from '@/ui/PrintResume.vue'
+import ResumeDocument from '@/ui/ResumeDocument.vue'
+import { pdfFileName } from '@/data/resume'
 import Hero from '@/sprites/Hero.vue'
 import { badges, profile } from '@/data/profile'
 import { career, education } from '@/data/career'
@@ -13,10 +14,7 @@ const age = computed(() => ageOn(profile.birthday, new Date()))
 const idNo = profile.birthday.replace(/-/g, '')
 const sourceUrl = 'https://github.com/dtwebsite/resume-site'
 const hasAdventure = career.length > 0 || education.length > 0
-
-function print() {
-  window.print()
-}
+const pdfUrl = import.meta.env.BASE_URL + pdfFileName
 </script>
 
 <template>
@@ -44,12 +42,19 @@ function print() {
               </div>
             </dl>
           </div>
-          <button
-            type="button"
-            data-testid="profile-print"
-            class="mt-3 bg-win-bg border-4 border-win-border rounded-[10px] px-3 py-2 min-h-[40px] text-sm"
-            @click="print"
-          >列印履歷</button>
+          <div class="mt-3 flex gap-2">
+            <a
+              data-testid="profile-pdf"
+              :href="pdfUrl"
+              download="Dennis-履歷.pdf"
+              class="bg-hilite border-4 border-win-border rounded-[10px] px-3 py-2 min-h-[40px] text-sm font-bold"
+            >下載 PDF 履歷</a>
+            <RouterLink
+              data-testid="profile-resume-preview"
+              to="/resume"
+              class="bg-win-bg border-4 border-win-border rounded-[10px] px-3 py-2 min-h-[40px] text-sm"
+            >線上預覽</RouterLink>
+          </div>
         </PixelWindow>
 
         <PixelWindow v-if="hasAdventure" title="冒險紀錄">
@@ -75,6 +80,7 @@ function print() {
         </PixelWindow>
       </div>
     </SceneFrame>
-    <PrintResume class="print-only" />
+    <!-- 在角色卡按 Ctrl+P 也印出同一份 A4 履歷 -->
+    <ResumeDocument class="print-only" />
   </div>
 </template>

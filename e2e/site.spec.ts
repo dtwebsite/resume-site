@@ -5,6 +5,7 @@ const ROUTES = [
   '/world',
   '/studio',
   '/profile',
+  '/resume',
   '/house/inv',
   '/house/edu',
   '/house/eng',

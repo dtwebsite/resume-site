@@ -20,7 +20,7 @@ svg.pixel {
   shape-rendering: crispEdges;
 }
 
-/* 列印履歷：平常隱藏，列印時只顯示 PrintResume */
+/* 列印履歷：平常隱藏，列印時只顯示 A4 履歷（ResumeDocument） */
 .print-only {
   display: none;
 }

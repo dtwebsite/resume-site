@@ -31,6 +31,15 @@ jobs:
         run: npm run build
         env:
           VITE_BASE: /resume-site/
+      - name: 安裝 PDF 用的瀏覽器與中文字型
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          npx playwright install --with-deps chromium
+      - name: 產生 PDF 履歷
+        run: npm run build:pdf
+        env:
+          VITE_BASE: /resume-site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

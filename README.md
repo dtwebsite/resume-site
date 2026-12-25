@@ -24,6 +24,8 @@ E2E 埠預設依工作目錄分散，可用環境變數 `E2E_PORT` 覆寫。
 
 推上 `main` 後由 GitHub Actions（`.github/workflows/deploy.yml`）跑單元測試、以 `VITE_BASE=/resume-site/` 建置，並部署到 GitHub Pages。
 
+PDF 履歷（`dist/dennis-resume.pdf`）由 `npm run build:pdf` 產生：以 Playwright 的 Chromium 把 `#/resume` 的 A4 版面印成 PDF，角色卡的「下載 PDF 履歷」直接下載這個檔案。
+
 ## 由 ai-studio 派工製作
 
 本站由 ai-studio 派工流程製作：需求先拆成工作單（T1…T16，計畫見 `docs/superpowers/plans/`，設計見 `docs/superpowers/specs/`），每張單由作者 agent 實作、審查員審查，合併前必須通過 `npm run verify`。每張工作單對應本 repo 的一筆 commit，可由 `git log` 查看整個製作過程。
