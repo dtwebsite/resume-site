@@ -1,6 +1,18 @@
 // 作品集各系統的功能摘要（已去識別化，只描述通用業務功能）
+export type HouseId = 'inv' | 'edu' | 'eng' | 'book' | 'erp' | 'hire' | 'fix'
+
+export const houseMeta: Record<HouseId, { name: string; roof: string }> = {
+  inv: { name: '報價發票系統', roof: '#E0503C' },
+  edu: { name: '留學代辦系統', roof: '#3878D0' },
+  eng: { name: '工程派工系統', roof: '#E0503C' },
+  book: { name: '預約 SaaS', roof: '#3878D0' },
+  erp: { name: '珠寶 ERP', roof: '#E0503C' },
+  hire: { name: '招聘平台', roof: '#3878D0' },
+  fix: { name: '維修派工記錄', roof: '#E0503C' },
+}
+
 export const houseContent: Record<
-  'inv' | 'edu' | 'eng' | 'book' | 'erp' | 'hire' | 'fix',
+  HouseId,
   { oneLiner: string; tech: string[]; features: string[] }
 > = {
   inv: {
