@@ -28,6 +28,10 @@ function start() {
   finished = false
   shown.value = 0
   if (props.text.length === 0) return finish()
+  // 尊重 prefers-reduced-motion：不做打字機效果，直接顯示全文
+  if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return finish()
+  }
   timer = setInterval(() => {
     shown.value++
     if (shown.value >= props.text.length) finish()
