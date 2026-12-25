@@ -13,17 +13,35 @@ test('不用點擊，所有技能組與標籤都直接顯示', async ({ page }) 
   for (const id of ['backend', 'frontend', 'data', 'ops', 'test', 'ai']) {
     await expect(box.getByTestId('badge-' + id)).toBeVisible()
   }
-  for (const skill of ['Laravel', 'Vue 3', 'MySQL', 'Docker', 'Playwright E2E', '多代理人派工']) {
+  for (const skill of ['Laravel', 'Vue 3', 'MySQL / MariaDB', 'Docker', 'GCP / AWS / Linode', 'Playwright E2E', '多代理人派工']) {
     await expect(box.getByText(skill, { exact: true })).toBeVisible()
   }
 })
 
-test('桌機技能盒完整在舞台內，不用捲動', async ({ page, isMobile }) => {
+test('桌機冒險紀錄與技能盒都完整在舞台內，不用捲動', async ({ page, isMobile }) => {
   test.skip(!!isMobile, '桌機舞台限定')
   await page.goto('/#/profile')
   const stage = (await page.getByTestId('stage').boundingBox())!
-  const box = (await page.getByTestId('badge-box').boundingBox())!
-  expect(box.y + box.height).toBeLessThanOrEqual(stage.y + stage.height)
+  for (const id of ['adventure-log', 'badge-box']) {
+    const box = (await page.getByTestId(id).boundingBox())!
+    expect(box.y + box.height, id).toBeLessThanOrEqual(stage.y + stage.height)
+  }
+})
+
+test('冒險紀錄排在技能盒上方', async ({ page }) => {
+  await page.goto('/#/profile')
+  const log = (await page.getByTestId('adventure-log').boundingBox())!
+  const skills = (await page.getByTestId('badge-box').boundingBox())!
+  expect(log.y).toBeLessThan(skills.y)
+})
+
+test('每筆工作經歷顯示負責內容', async ({ page }) => {
+  await page.goto('/#/profile')
+  const log = page.getByTestId('adventure-log')
+  await expect(log.locator('li').nth(0)).toContainText('submodule')
+  await expect(log.locator('li').nth(1)).toContainText('前後端分離')
+  await expect(log.locator('li').nth(2)).toContainText('金流')
+  await expect(log.locator('li').nth(3)).toContainText('JavaScript')
 })
 
 const ADVENTURE = [

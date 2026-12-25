@@ -6,7 +6,7 @@ import PixelWindow from '@/ui/PixelWindow.vue'
 import PrintResume from '@/ui/PrintResume.vue'
 import Hero from '@/sprites/Hero.vue'
 import { badges, profile } from '@/data/profile'
-import { career, careerLine, education } from '@/data/career'
+import { career, education } from '@/data/career'
 import { ageOn } from '@/lib/age'
 
 const age = computed(() => ageOn(profile.birthday, new Date()))
@@ -52,9 +52,18 @@ function print() {
           >列印履歷</button>
         </PixelWindow>
 
-        <PixelWindow title="徽章盒">
+        <PixelWindow v-if="hasAdventure" title="冒險紀錄">
+          <ul data-testid="adventure-log" class="space-y-2">
+            <li v-for="c in [...career, ...education]" :key="c.period + c.org">
+              <div class="text-sm font-bold">{{ c.org }}｜{{ c.role }}<span class="font-normal text-xs ml-2">{{ c.period }}</span></div>
+              <p v-if="c.summary" class="text-xs leading-5">{{ c.summary }}</p>
+            </li>
+          </ul>
+        </PixelWindow>
+
+        <PixelWindow title="徽章盒" class="md:col-span-2">
           <!-- 技能全部直接顯示：面試官不用點擊就能看完整技術清單 -->
-          <div data-testid="badge-box" class="space-y-3">
+          <div data-testid="badge-box" class="grid md:grid-cols-3 gap-x-4 gap-y-3">
             <section v-for="b in badges" :key="b.id" :data-testid="'badge-' + b.id">
               <h3 class="inline-block bg-hilite border-2 border-win-border rounded px-2 text-sm font-bold">{{ b.name }}</h3>
               <p class="text-xs leading-5 mt-1">{{ b.desc }}</p>
@@ -63,12 +72,6 @@ function print() {
               </ul>
             </section>
           </div>
-        </PixelWindow>
-
-        <PixelWindow v-if="hasAdventure" title="冒險紀錄" class="md:col-span-2">
-          <ul data-testid="adventure-log" class="text-sm leading-6">
-            <li v-for="c in [...career, ...education]" :key="c.period + c.org">{{ careerLine(c) }}</li>
-          </ul>
         </PixelWindow>
       </div>
     </SceneFrame>

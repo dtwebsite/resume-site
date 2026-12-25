@@ -15,11 +15,6 @@ const ids = Object.keys(houseMeta) as HouseId[]
       出身：{{ profile.hometown }}　經驗：{{ profile.experience }}
     </p>
 
-    <h2 class="text-xl font-bold mt-5 border-b border-black">技能</h2>
-    <ul class="text-sm mt-1">
-      <li v-for="b in badges" :key="b.id"><strong>{{ b.name }}</strong>：{{ b.skills.join('、') }}</li>
-    </ul>
-
     <template v-if="career.length">
       <h2 class="text-xl font-bold mt-5 border-b border-black">工作經歷</h2>
       <ul class="text-sm mt-1">
@@ -32,6 +27,11 @@ const ids = Object.keys(houseMeta) as HouseId[]
         <li v-for="c in education" :key="c.period + c.org">{{ careerLine(c) }}</li>
       </ul>
     </template>
+
+    <h2 class="text-xl font-bold mt-5 border-b border-black">技能</h2>
+    <ul class="text-sm mt-1">
+      <li v-for="b in badges" :key="b.id"><strong>{{ b.name }}</strong>：{{ b.skills.join('、') }}</li>
+    </ul>
 
     <h2 class="text-xl font-bold mt-5 border-b border-black">作品</h2>
     <ul class="text-sm mt-1">
