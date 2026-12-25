@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: #303030;
+  font-family: 'DotGothic16', monospace;
+  -webkit-font-smoothing: none;
+}
+
+/* 像素圖一律銳利邊緣 */
+svg.pixel {
+  shape-rendering: crispEdges;
+}
