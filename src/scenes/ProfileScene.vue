@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import SceneFrame from '@/ui/SceneFrame.vue'
 import TopNav from '@/ui/TopNav.vue'
 import PixelWindow from '@/ui/PixelWindow.vue'
@@ -13,8 +13,6 @@ const age = computed(() => ageOn(profile.birthday, new Date()))
 const idNo = profile.birthday.replace(/-/g, '')
 const sourceUrl = 'https://github.com/dtwebsite/resume-site'
 const hasAdventure = career.length > 0 || education.length > 0
-const activeId = ref<string | null>(null)
-const active = computed(() => badges.find((b) => b.id === activeId.value) ?? null)
 
 function print() {
   window.print()
@@ -55,25 +53,15 @@ function print() {
         </PixelWindow>
 
         <PixelWindow title="徽章盒">
-          <div data-testid="badge-box">
-            <div class="flex flex-wrap gap-2">
-              <button
-                v-for="b in badges"
-                :key="b.id"
-                type="button"
-                :data-testid="'badge-' + b.id"
-                :aria-pressed="activeId === b.id"
-                class="border-4 border-win-border rounded-[10px] px-3 py-2 min-h-[40px] text-sm"
-                :class="activeId === b.id ? 'bg-hilite' : 'bg-win-bg'"
-                @click="activeId = activeId === b.id ? null : b.id"
-              >{{ b.name }}</button>
-            </div>
-            <div v-if="active" class="mt-3" data-testid="badge-detail">
-              <p class="text-sm">{{ active.desc }}</p>
-              <ul class="flex flex-wrap gap-2 mt-2">
-                <li v-for="s in active.skills" :key="s" class="border-2 border-win-inner rounded px-2 text-sm">{{ s }}</li>
+          <!-- 技能全部直接顯示：面試官不用點擊就能看完整技術清單 -->
+          <div data-testid="badge-box" class="space-y-3">
+            <section v-for="b in badges" :key="b.id" :data-testid="'badge-' + b.id">
+              <h3 class="inline-block bg-hilite border-2 border-win-border rounded px-2 text-sm font-bold">{{ b.name }}</h3>
+              <p class="text-xs leading-5 mt-1">{{ b.desc }}</p>
+              <ul class="flex flex-wrap gap-1.5 mt-1">
+                <li v-for="s in b.skills" :key="s" class="border-2 border-win-inner rounded px-2 text-sm">{{ s }}</li>
               </ul>
-            </div>
+            </section>
           </div>
         </PixelWindow>
 

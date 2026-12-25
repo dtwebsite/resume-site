@@ -7,10 +7,23 @@ test('Email 與 GitHub 連結正確', async ({ page }) => {
   await expect(page.getByTestId('profile-source')).toHaveAttribute('href', 'https://github.com/dtwebsite/resume-site')
 })
 
-test('點「AI 協作」徽章顯示多代理人派工', async ({ page }) => {
+test('不用點擊，所有技能組與標籤都直接顯示', async ({ page }) => {
   await page.goto('/#/profile')
-  await page.getByTestId('badge-ai').click()
-  await expect(page.getByTestId('badge-detail')).toContainText('多代理人派工')
+  const box = page.getByTestId('badge-box')
+  for (const id of ['backend', 'frontend', 'data', 'ops', 'test', 'ai']) {
+    await expect(box.getByTestId('badge-' + id)).toBeVisible()
+  }
+  for (const skill of ['Laravel', 'Vue 3', 'MySQL', 'Docker', 'Playwright E2E', '多代理人派工']) {
+    await expect(box.getByText(skill, { exact: true })).toBeVisible()
+  }
+})
+
+test('桌機技能盒完整在舞台內，不用捲動', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, '桌機舞台限定')
+  await page.goto('/#/profile')
+  const stage = (await page.getByTestId('stage').boundingBox())!
+  const box = (await page.getByTestId('badge-box').boundingBox())!
+  expect(box.y + box.height).toBeLessThanOrEqual(stage.y + stage.height)
 })
 
 test('career 為空時看不到「冒險紀錄」', async ({ page }) => {
