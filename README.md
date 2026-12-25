@@ -2,6 +2,8 @@
 
 像素 RPG 風格的個人履歷網站：標題畫面、作品小鎮（七間「房子」各是一個去識別化的系統示範）、角色卡（履歷與冒險紀錄，可列印）、AI Studio 研究所。
 
+線上版：https://dtwebsite.github.io/resume-site/
+
 > 所有示範資料皆為**虛構**，不對應任何真實客戶、公司或個人資料。
 
 ## 技術
@@ -17,6 +19,10 @@ npm run verify   # 型別檢查 + build → 單元測試 → E2E
 ```
 
 E2E 埠預設依工作目錄分散，可用環境變數 `E2E_PORT` 覆寫。
+
+## 部署
+
+推上 `main` 後由 GitHub Actions（`.github/workflows/deploy.yml`）跑單元測試、以 `VITE_BASE=/resume-site/` 建置，並部署到 GitHub Pages。
 
 ## 由 ai-studio 派工製作
 
