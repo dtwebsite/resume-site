@@ -7,6 +7,7 @@ import DialogBox from '@/ui/DialogBox.vue'
 import Desk from '@/sprites/Desk.vue'
 import Worker from '@/sprites/Worker.vue'
 import { stations, desks, steps, whyPoints } from '@/data/studio'
+import { studioStats, builtBy } from '@/data/studioStats'
 
 const step = ref(0)
 const current = computed(() => steps[step.value])
@@ -102,7 +103,23 @@ function restart() {
         </div>
 
         <div v-if="step === steps.length - 1" data-testid="studio-finale">
-          <slot name="finale" />
+          <slot name="finale">
+            <PixelWindow title="成果">
+              <ul class="text-sm space-y-1">
+                <li v-for="(st, i) in studioStats" :key="st.label" :data-testid="'studio-stat-' + i">
+                  <span>{{ st.label }}</span>：<strong>{{ st.value }}</strong>
+                  <span class="block text-xs opacity-70">來源：{{ st.source }}</span>
+                </li>
+              </ul>
+              <a
+                :href="builtBy.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="studio-built-by"
+                class="inline-flex items-center min-h-[44px] mt-2 underline text-sm"
+              >{{ builtBy.text }}</a>
+            </PixelWindow>
+          </slot>
         </div>
 
         <div class="flex gap-2 items-stretch" :class="isMobile ? '' : 'mt-auto'">
