@@ -31,4 +31,11 @@ describe.skipIf(!built)('PDF 履歷（需先 npm run build:pdf）', () => {
     expect(text).toContain('自動合併')
     expect(text).not.toMatch(/[\u2E80-\u2FDF]/)
   })
+
+  it('有過去作品，但不出現客戶名稱與公司／作品網址', async () => {
+    const { text } = await extract()
+    expect(text).toContain('過去作品')
+    expect(text).not.toMatch(/聿磊|金山彩藝|大豐|PROHERO|經發局/i)
+    expect(text).not.toMatch(/intellipro|creator-plus|web5000|velement|jinshan|proheroeyewear/i)
+  })
 })

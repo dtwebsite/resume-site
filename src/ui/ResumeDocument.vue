@@ -5,7 +5,7 @@ import Hero from '@/sprites/Hero.vue'
 import { badges, profile } from '@/data/profile'
 import { career, education } from '@/data/career'
 import { houseContent, houseMeta, type HouseId } from '@/data/houses'
-import { aiPitch, siteUrl } from '@/data/resume'
+import { aiPitch, pastWorks, siteUrl } from '@/data/resume'
 import { ageOn } from '@/lib/age'
 
 const ids = Object.keys(houseMeta) as HouseId[]
@@ -48,7 +48,6 @@ const siteShort = siteUrl.replace('https://', '').replace(/\/$/, '')
         <ol class="flow">
           <li v-for="(s, i) in aiPitch.flow" :key="s"><b>{{ i + 1 }}</b>{{ s }}</li>
         </ol>
-        <p class="case">{{ aiPitch.caseStudy }}</p>
         <p class="note">{{ aiPitch.meta }}　<i>資料來源：{{ aiPitch.source }}</i></p>
       </section>
 
@@ -99,6 +98,13 @@ const siteShort = siteUrl.replace('https://', '').replace(/\/$/, '')
             <li v-for="f in houseContent[id].features.slice(0, 3)" :key="f">{{ f }}</li>
           </ul>
           <ul class="chips"><li v-for="t in houseContent[id].tech" :key="t">{{ t }}</li></ul>
+        </div>
+        <!-- 7 套作品後右下角空一格，過去作品放這裡 -->
+        <div class="work past-card">
+          <div class="row"><b>過去作品</b></div>
+          <ul class="past" data-testid="resume-past-works">
+            <li v-for="w in pastWorks" :key="w.name"><b>{{ w.name }}</b><span>{{ w.tech }}</span></li>
+          </ul>
         </div>
       </div>
       <footer class="foot">示範系統資料皆為虛構，不對應任何真實客戶。　{{ siteShort }}</footer>
@@ -173,7 +179,6 @@ a { color: inherit; text-decoration: none; }
 .flow li { flex: 1; text-align: center; background: var(--navy); color: #fff; font-size: 8.5pt; font-weight: 700; padding: 1.2mm 0; border-radius: 1mm; position: relative; }
 .flow li b { color: var(--gold); margin-right: 1mm; }
 .flow li:not(:last-child)::after { content: '▶'; position: absolute; right: -1.6mm; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 6pt; }
-.case { margin: 2.5mm 0 0; font-size: 9pt; border-left: 1mm solid var(--gold); padding-left: 2.5mm; }
 .note { margin: 1.5mm 0 0; font-size: 7.5pt; color: #555; }
 .note i { font-style: normal; color: #888; }
 
@@ -205,6 +210,10 @@ a { color: inherit; text-decoration: none; }
 .work.star { grid-column: span 2; border: 0.8mm solid var(--navy); background: #fffbe6; }
 .work p { margin: 1mm 0 0; font-size: 8.8pt; }
 .feat { margin: 1mm 0 0; padding-left: 4mm; font-size: 8pt; color: #444; }
+.past { list-style: none; padding: 0; margin: 1.5mm 0 0; }
+.past li { display: flex; justify-content: space-between; gap: 2mm; font-size: 8.5pt; padding: 0.6mm 0; border-bottom: 0.3mm dashed var(--sky); }
+.past li:last-child { border-bottom: 0; }
+.past span { font-size: 8pt; color: #666; white-space: nowrap; }
 .foot { margin-top: 5mm; font-size: 7.5pt; color: #888; text-align: center; }
 
 @media screen {
