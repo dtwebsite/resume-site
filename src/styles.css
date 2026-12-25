@@ -19,3 +19,16 @@ body {
 svg.pixel {
   shape-rendering: crispEdges;
 }
+
+/* 列印履歷：平常隱藏，列印時只顯示 PrintResume */
+.print-only {
+  display: none;
+}
+@media print {
+  .screen-only {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
