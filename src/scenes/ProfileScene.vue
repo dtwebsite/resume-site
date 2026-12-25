@@ -6,7 +6,7 @@ import PixelWindow from '@/ui/PixelWindow.vue'
 import PrintResume from '@/ui/PrintResume.vue'
 import Hero from '@/sprites/Hero.vue'
 import { badges, profile } from '@/data/profile'
-import { career, education } from '@/data/career'
+import { career, careerLine, education } from '@/data/career'
 import { ageOn } from '@/lib/age'
 
 const age = computed(() => ageOn(profile.birthday, new Date()))
@@ -67,9 +67,7 @@ function print() {
 
         <PixelWindow v-if="hasAdventure" title="冒險紀錄" class="md:col-span-2">
           <ul data-testid="adventure-log" class="text-sm leading-6">
-            <li v-for="c in [...career, ...education]" :key="c.period + c.org">
-              {{ c.period }} {{ c.org }} {{ c.role }}：{{ c.summary }}
-            </li>
+            <li v-for="c in [...career, ...education]" :key="c.period + c.org">{{ careerLine(c) }}</li>
           </ul>
         </PixelWindow>
       </div>

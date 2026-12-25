@@ -26,9 +26,37 @@ test('桌機技能盒完整在舞台內，不用捲動', async ({ page, isMobile
   expect(box.y + box.height).toBeLessThanOrEqual(stage.y + stage.height)
 })
 
-test('career 為空時看不到「冒險紀錄」', async ({ page }) => {
+const ADVENTURE = [
+  ['KOHI STUDIO', '全端工程師', '2024-10 ～ 在職中'],
+  ['創想知識股份有限公司', '網頁工程師', '2022-03 ～ 2024-09'],
+  ['捷爾威資訊有限公司', 'PHP 後端工程師', '2017-07 ～ 2022-01'],
+  ['川流資訊', '實習生', '2017-04 ～ 2017-07'],
+  ['靜宜大學', '資訊工程學系 學士', '2013-10 ～ 2017-07'],
+]
+
+test('冒險紀錄顯示每一筆工作經歷與學歷', async ({ page }) => {
   await page.goto('/#/profile')
-  await expect(page.getByText('冒險紀錄')).toHaveCount(0)
+  const log = page.getByTestId('adventure-log')
+  await log.scrollIntoViewIfNeeded()
+  await expect(log).toBeVisible()
+  for (const [org, role, period] of ADVENTURE) {
+    await expect(log).toContainText(org)
+    await expect(log).toContainText(role)
+    await expect(log).toContainText(period)
+  }
+  // 最新一筆在最上面
+  await expect(log.locator('li').first()).toContainText('KOHI STUDIO')
+})
+
+test('列印版也有工作經歷與學歷', async ({ page }) => {
+  test.setTimeout(90_000)
+  await page.goto('/#/profile', { waitUntil: 'domcontentloaded' })
+  await page.emulateMedia({ media: 'print' })
+  const resume = page.getByTestId('print-resume')
+  for (const [org, role] of ADVENTURE) {
+    await expect(resume).toContainText(org)
+    await expect(resume).toContainText(role)
+  }
 })
 
 test('列印樣式只顯示 PrintResume', async ({ page }) => {

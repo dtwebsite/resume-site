@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { badges, profile } from '@/data/profile'
-import { career, education } from '@/data/career'
+import { career, careerLine, education } from '@/data/career'
 import { houseContent, houseMeta, type HouseId } from '@/data/houses'
 
 const ids = Object.keys(houseMeta) as HouseId[]
@@ -23,13 +23,13 @@ const ids = Object.keys(houseMeta) as HouseId[]
     <template v-if="career.length">
       <h2 class="text-xl font-bold mt-5 border-b border-black">工作經歷</h2>
       <ul class="text-sm mt-1">
-        <li v-for="c in career" :key="c.period + c.org">{{ c.period }} {{ c.org }} {{ c.role }}：{{ c.summary }}</li>
+        <li v-for="c in career" :key="c.period + c.org">{{ careerLine(c) }}</li>
       </ul>
     </template>
     <template v-if="education.length">
       <h2 class="text-xl font-bold mt-5 border-b border-black">學歷</h2>
       <ul class="text-sm mt-1">
-        <li v-for="c in education" :key="c.period + c.org">{{ c.period }} {{ c.org }} {{ c.role }}：{{ c.summary }}</li>
+        <li v-for="c in education" :key="c.period + c.org">{{ careerLine(c) }}</li>
       </ul>
     </template>
 
