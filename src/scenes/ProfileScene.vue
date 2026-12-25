@@ -23,7 +23,7 @@ function print() {
   <div>
     <SceneFrame class="screen-only">
       <TopNav />
-      <div class="h-full overflow-y-auto grid md:grid-cols-2 gap-4 p-6 pt-14 font-cjk text-ink content-start">
+      <div data-testid="profile-grid" class="h-full overflow-y-auto grid md:grid-cols-2 gap-3 p-4 pt-12 font-cjk text-ink content-start">
         <PixelWindow title="角色卡">
           <div class="flex gap-4 items-start">
             <Hero :size="96" />

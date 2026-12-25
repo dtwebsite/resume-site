@@ -26,6 +26,10 @@ test('桌機冒險紀錄與技能盒都完整在舞台內，不用捲動', async
     const box = (await page.getByTestId(id).boundingBox())!
     expect(box.y + box.height, id).toBeLessThanOrEqual(stage.y + stage.height)
   }
+  // 連視窗外框也要完整：舞台內的捲動容器不可以有可捲的內容
+  const grid = page.getByTestId('profile-grid')
+  const overflow = await grid.evaluate((el) => el.scrollHeight - el.clientHeight)
+  expect(overflow).toBeLessThanOrEqual(0)
 })
 
 test('冒險紀錄排在技能盒上方', async ({ page }) => {
