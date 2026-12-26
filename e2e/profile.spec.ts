@@ -18,11 +18,22 @@ test('不用點擊，所有技能組與標籤都直接顯示', async ({ page }) 
   }
 })
 
+test('角色卡列出過去作品（代稱、不附網址）', async ({ page }) => {
+  await page.goto('/#/profile')
+  const list = page.getByTestId('profile-past-works')
+  await expect(list).toBeVisible()
+  await expect(list.locator('li')).toHaveCount(7)
+  await expect(list).toContainText('專利商標事務所官網')
+  await expect(list).toContainText('地方政府機關內部網站')
+  await expect(list).not.toContainText('http')
+  await expect(list.locator('a')).toHaveCount(0)
+})
+
 test('桌機冒險紀錄與技能盒都完整在舞台內，不用捲動', async ({ page, isMobile }) => {
   test.skip(!!isMobile, '桌機舞台限定')
   await page.goto('/#/profile')
   const stage = (await page.getByTestId('stage').boundingBox())!
-  for (const id of ['adventure-log', 'badge-box']) {
+  for (const id of ['adventure-log', 'profile-past-works', 'badge-box']) {
     const box = (await page.getByTestId(id).boundingBox())!
     expect(box.y + box.height, id).toBeLessThanOrEqual(stage.y + stage.height)
   }

@@ -4,7 +4,7 @@ import SceneFrame from '@/ui/SceneFrame.vue'
 import TopNav from '@/ui/TopNav.vue'
 import PixelWindow from '@/ui/PixelWindow.vue'
 import ResumeDocument from '@/ui/ResumeDocument.vue'
-import { pdfFileName } from '@/data/resume'
+import { pastWorks, pdfFileName } from '@/data/resume'
 import Hero from '@/sprites/Hero.vue'
 import { badges, profile } from '@/data/profile'
 import { career, education } from '@/data/career'
@@ -25,7 +25,7 @@ const pdfUrl = import.meta.env.BASE_URL + pdfFileName
         <PixelWindow title="角色卡">
           <div class="flex gap-4 items-start">
             <Hero :size="96" />
-            <dl class="text-base leading-7">
+            <dl class="text-base leading-6">
               <div data-testid="profile-idno">IDNo. {{ idNo }}</div>
               <div>{{ profile.name }}／{{ profile.title }}</div>
               <div>生日 {{ profile.birthday }}（{{ age }} 歲）</div>
@@ -36,13 +36,11 @@ const pdfUrl = import.meta.env.BASE_URL + pdfFileName
               </div>
               <div>
                 GitHub：<a data-testid="profile-github" class="underline" :href="profile.github" target="_blank" rel="noopener">{{ profile.github }}</a>
-              </div>
-              <div>
-                <a data-testid="profile-source" class="underline" :href="sourceUrl" target="_blank" rel="noopener">原始碼</a>
+                <a data-testid="profile-source" class="underline ml-2" :href="sourceUrl" target="_blank" rel="noopener">原始碼</a>
               </div>
             </dl>
           </div>
-          <div class="mt-3 flex gap-2">
+          <div class="mt-2 flex gap-2">
             <a
               data-testid="profile-pdf"
               :href="pdfUrl"
@@ -55,6 +53,13 @@ const pdfUrl = import.meta.env.BASE_URL + pdfFileName
               class="bg-win-bg border-4 border-win-border rounded-[10px] px-3 py-2 min-h-[40px] text-sm"
             >線上預覽</RouterLink>
           </div>
+          <!-- 過去作品只用產業代稱，不放客戶名稱與網址 -->
+          <h3 class="mt-2 inline-block bg-hilite border-2 border-win-border rounded px-2 text-sm font-bold">過去作品</h3>
+          <ul data-testid="profile-past-works" class="mt-1 grid grid-cols-2 gap-x-3 text-xs leading-4">
+            <li v-for="w in pastWorks" :key="w.name">
+              <span class="font-bold">{{ w.name }}</span><span class="ml-1 opacity-70">{{ w.tech }}</span>
+            </li>
+          </ul>
         </PixelWindow>
 
         <PixelWindow v-if="hasAdventure" title="冒險紀錄">
